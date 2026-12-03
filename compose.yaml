@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hocvien
+      POSTGRES_PASSWORD: matkhau
+      POSTGRES_DB: so_ghi_chu_auth
+    volumes:
+      - "pg_auth_data:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hocvien", "-d", "so_ghi_chu_auth"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: "postgresql://hocvien:matkhau@db:5432/so_ghi_chu_auth"
+      SECRET_KEY: "khoa-bi-mat-chay-thu-local"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pg_auth_data:
