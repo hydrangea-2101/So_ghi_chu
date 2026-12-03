@@ -1,6 +1,7 @@
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
+import luu_tru
 import xu_ly
 
 
@@ -27,7 +28,7 @@ def tao_ung_dung(
     if khoa_bi_mat is None:
         khoa_bi_mat = xu_ly.lay_secret_key()
 
-    xu_ly.khoi_tao(ket_noi)
+    luu_tru.khoi_tao(ket_noi)
     ung_dung = FastAPI(title="So Ghi Chu API (Auth + PostgreSQL)")
 
     def lay_nguoi_dung_hien_tai(
