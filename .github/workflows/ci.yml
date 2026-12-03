@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  kiem_tra:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hocvien
+          POSTGRES_PASSWORD: matkhau
+          POSTGRES_DB: so_ghi_chu_auth_test
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U hocvien -d so_ghi_chu_auth_test"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 10
+
+    steps:
+      - name: Tai ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Cai thu vien va cong cu kiem tra
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Chay ruff
+        run: ruff check .
+
+      - name: Chay mypy
+        run: mypy .
+
+      - name: Chay tach
+        run: tach check
+
+      - name: Chay pytest
+        env:
+          TEST_DATABASE_URL: "postgresql://hocvien:matkhau@localhost:5432/so_ghi_chu_auth_test"
+        run: pytest
