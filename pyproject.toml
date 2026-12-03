@@ -1,0 +1,5 @@
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "A", "SIM", "PT"]
+
+[tool.mypy]
+strict = true
