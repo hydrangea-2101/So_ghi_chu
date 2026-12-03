@@ -1,0 +1,20 @@
+source_roots = ["."]
+exclude = ["test_*.py"]
+exact = true
+root_module = "forbid"
+
+[[modules]]
+path = "api"
+depends_on = ["xu_ly"]
+
+[[modules]]
+path = "xu_ly"
+depends_on = ["bao_mat", "luu_tru"]
+
+[[modules]]
+path = "bao_mat"
+depends_on = []
+
+[[modules]]
+path = "luu_tru"
+depends_on = []
